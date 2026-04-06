@@ -48,12 +48,12 @@ function App() {
                     </TableCell>
                   </TableRow>
                 ) : (
-                  products.map((product) => (
-                    <TableRow key={product.id} hover>
-                      <TableCell>{product.id}</TableCell>
-                      <TableCell>{product.description}</TableCell>
-                      <TableCell align="right">{product.XRP.price}</TableCell>
-                      <TableCell align="right">{product.XRP.quantity}</TableCell>
+                  products.map(({ id, description, XRP }) => (
+                    <TableRow key={id} hover>
+                      <TableCell>{id}</TableCell>
+                      <TableCell>{description}</TableCell>
+                      <TableCell align="right">{XRP.price}</TableCell>
+                      <TableCell align="right">{XRP.quantity}</TableCell>
                     </TableRow>
                   ))
                 )}
