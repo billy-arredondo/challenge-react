@@ -17,7 +17,7 @@ function App() {
     <ThemeProvider theme={darkTheme}>
       <CssBaseline />
       <Context.Provider value={{ products, addProduct, editProduct, removeProduct }}>
-        <ProductsTable products={products} />
+        <ProductsTable />
       </Context.Provider>
     </ThemeProvider>
   );
