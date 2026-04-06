@@ -1,5 +1,4 @@
 import Box from "@mui/material/Box";
-import Paper from "@mui/material/Paper";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -20,14 +19,14 @@ function ProductsTable({ products }: ProductsTableProps) {
         Products
       </Typography>
 
-      <TableContainer component={Paper}>
+      <TableContainer component={Table}>
         <Table aria-label="products table">
           <TableHead>
             <TableRow>
               <TableCell>ID</TableCell>
               <TableCell>Description</TableCell>
-              <TableCell align="right">XRP Price</TableCell>
-              <TableCell align="right">XRP Quantity</TableCell>
+              <TableCell align="right">Price</TableCell>
+              <TableCell align="right">Quantity</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -42,7 +41,7 @@ function ProductsTable({ products }: ProductsTableProps) {
                 <TableRow key={id} hover>
                   <TableCell>{id}</TableCell>
                   <TableCell>{description}</TableCell>
-                  <TableCell align="right">{XRP.price}</TableCell>
+                  <TableCell align="right">{XRP.price} €</TableCell>
                   <TableCell align="right">{XRP.quantity}</TableCell>
                 </TableRow>
               ))
