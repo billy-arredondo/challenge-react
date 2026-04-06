@@ -1,10 +1,8 @@
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
-
 import { useContext } from "react";
 import type { Product } from "../interfaces";
 import Context from "../Context/AppContext";
 import ProductsTableEmpty from "./ProductsTableEmpty";
+import ProductsTableLayout from "./ProductsTableLayout";
 import ProductsTableWithData from "./ProductsTableWithData";
 
 function ProductsTable() {
@@ -27,22 +25,22 @@ function ProductsTable() {
     removeProduct(id);
   };
 
-  return (
-    <Box sx={{ width: "100%", maxWidth: 900, mx: "auto", mt: 6, px: 2 }}>
-      <Typography variant="h4" component="h1" sx={{ mb: 2 }}>
-        Products
-      </Typography>
-
-      {products.length === 0 ? (
+  if (products.length === 0) {
+    return (
+      <ProductsTableLayout>
         <ProductsTableEmpty />
-      ) : (
-        <ProductsTableWithData
-          products={products}
-          onEdit={handleEditProduct}
-          onDelete={handleDeleteProduct}
-        />
-      )}
-    </Box>
+      </ProductsTableLayout>
+    );
+  }
+
+  return (
+    <ProductsTableLayout>
+      <ProductsTableWithData
+        products={products}
+        onEdit={handleEditProduct}
+        onDelete={handleDeleteProduct}
+      />
+    </ProductsTableLayout>
   );
 }
 
