@@ -60,6 +60,7 @@ function ProductsTableWithData({
       </TableContainer>
 
       <ProductEditDialog
+        title={editingProduct ? `ID (${editingProduct.id})` : "Edit product"}
         open={isEditDialogOpen}
         product={editingProduct}
         onClose={handleCloseEditDialog}

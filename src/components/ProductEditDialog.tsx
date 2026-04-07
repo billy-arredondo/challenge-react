@@ -7,7 +7,7 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
-import type { SyntheticEvent } from "react";
+import { useEffect, useState, type SyntheticEvent } from "react";
 import type { Product } from "../interfaces";
 
 type ProductEditDialogProps = {
@@ -29,6 +29,64 @@ function ProductEditDialog({
   onDelete,
   onProductChange,
 }: ProductEditDialogProps) {
+  const [priceInput, setPriceInput] = useState("0");
+  const [quantityInput, setQuantityInput] = useState("0");
+
+  useEffect(() => {
+    setPriceInput(String(product?.XRP.price ?? 0));
+    setQuantityInput(String(product?.XRP.quantity ?? 0));
+  }, [product]);
+
+  const parseNonNegativeNumber = (value: string) => {
+    const parsedValue = Number(value);
+
+    if (Number.isNaN(parsedValue) || parsedValue < 0) {
+      return 0;
+    }
+
+    return parsedValue;
+  };
+
+  const commitPrice = () => {
+    if (!product) {
+      return product;
+    }
+
+    const nextPrice = parseNonNegativeNumber(priceInput);
+    const nextProduct = {
+      ...product,
+      XRP: {
+        ...product.XRP,
+        price: nextPrice,
+      },
+    };
+
+    setPriceInput(String(nextPrice));
+    onProductChange(nextProduct);
+
+    return nextProduct;
+  };
+
+  const commitQuantity = () => {
+    if (!product) {
+      return product;
+    }
+
+    const nextQuantity = parseNonNegativeNumber(quantityInput);
+    const nextProduct = {
+      ...product,
+      XRP: {
+        ...product.XRP,
+        quantity: nextQuantity,
+      },
+    };
+
+    setQuantityInput(String(nextQuantity));
+    onProductChange(nextProduct);
+
+    return nextProduct;
+  };
+
   const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
 
@@ -36,7 +94,24 @@ function ProductEditDialog({
       return;
     }
 
-    onSave(product);
+    const productWithPrice = commitPrice();
+
+    if (!productWithPrice) {
+      return;
+    }
+
+    const nextQuantity = parseNonNegativeNumber(quantityInput);
+    const nextProduct = {
+      ...productWithPrice,
+      XRP: {
+        ...productWithPrice.XRP,
+        quantity: nextQuantity,
+      },
+    };
+
+    setQuantityInput(String(nextQuantity));
+    onProductChange(nextProduct);
+    onSave(nextProduct);
   };
 
   const handleDescriptionChange = (value: string) => {
@@ -47,40 +122,6 @@ function ProductEditDialog({
     onProductChange({
       ...product,
       description: value,
-    });
-  };
-
-  const handlePriceChange = (value: string) => {
-    if (!product) {
-      return;
-    }
-
-    const parsedValue = Number(value);
-    const nextPrice = Number.isNaN(parsedValue) ? 0 : parsedValue;
-
-    onProductChange({
-      ...product,
-      XRP: {
-        ...product.XRP,
-        price: nextPrice,
-      },
-    });
-  };
-
-  const handleQuantityChange = (value: string) => {
-    if (!product) {
-      return;
-    }
-
-    const parsedValue = Number(value);
-    const nextQuantity = Number.isNaN(parsedValue) ? 0 : parsedValue;
-
-    onProductChange({
-      ...product,
-      XRP: {
-        ...product.XRP,
-        quantity: nextQuantity,
-      },
     });
   };
 
@@ -100,8 +141,9 @@ function ProductEditDialog({
             <TextField
               label="Price"
               type="number"
-              value={product?.XRP.price ?? 0}
-              onChange={(event) => handlePriceChange(event.target.value)}
+              value={priceInput}
+              onChange={(event) => setPriceInput(event.target.value)}
+              onBlur={commitPrice}
               fullWidth
               required
               slotProps={{ htmlInput: { step: "0.01", min: 0 } }}
@@ -109,15 +151,16 @@ function ProductEditDialog({
             <TextField
               label="Quantity"
               type="number"
-              value={product?.XRP.quantity ?? 0}
-              onChange={(event) => handleQuantityChange(event.target.value)}
+              value={quantityInput}
+              onChange={(event) => setQuantityInput(event.target.value)}
+              onBlur={commitQuantity}
               fullWidth
               required
               slotProps={{ htmlInput: { step: "1", min: 0 } }}
             />
           </Stack>
         </DialogContent>
-        <DialogActions>
+        <DialogActions sx={{ mx: 2 }}>
           {onDelete && (
             <Button
               color="error"
