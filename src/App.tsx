@@ -2,6 +2,7 @@ import Context from "./Context/AppContext";
 import useProduct from "./hooks/useProduct";
 import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
+import ProductsActions from "./components/ProductsActions";
 import ProductsTable from "./components/ProductsTable";
 
 const darkTheme = createTheme({
@@ -17,6 +18,7 @@ function App() {
     <ThemeProvider theme={darkTheme}>
       <CssBaseline />
       <Context.Provider value={{ products, addProduct, editProduct, removeProduct }}>
+        <ProductsActions />
         <ProductsTable />
       </Context.Provider>
     </ThemeProvider>
