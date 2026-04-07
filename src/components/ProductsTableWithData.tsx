@@ -12,8 +12,8 @@ import ProductsTableHeader from "./ProductsTableHeader";
 
 type ProductsTableWithDataProps = {
   products: Product[];
-  onEdit: (product: Product) => void;
-  onDelete: (id: number) => void;
+  onEdit: (id: Product["id"], product: Product) => void;
+  onDelete: (id: Product["id"]) => void;
 };
 
 function ProductsTableWithData({
@@ -38,7 +38,7 @@ function ProductsTableWithData({
                     size="small"
                     color="primary"
                     aria-label={`Edit product ${product.id}`}
-                    onClick={() => onEdit(product)}
+                    onClick={() => onEdit(product.id, product)}
                   >
                     <EditIcon fontSize="small" />
                   </IconButton>

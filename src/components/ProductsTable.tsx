@@ -14,14 +14,14 @@ function ProductsTable() {
 
   const { products, editProduct, removeProduct } = appContext;
 
-  const handleEditProduct = (product: Product) => {
-    editProduct(product.id, {
-      description: `${product.description} (edited)`,
+  const handleEditProduct = (id: Product["id"], product: Product) => {
+    editProduct(id, {
+      description: product.description,
       XRP: { ...product.XRP },
     });
   };
 
-  const handleDeleteProduct = (id: number) => {
+  const handleDeleteProduct = (id: Product["id"]) => {
     removeProduct(id);
   };
 
