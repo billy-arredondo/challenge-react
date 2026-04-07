@@ -13,15 +13,17 @@ import type { Product } from "../interfaces";
 type ProductEditDialogProps = {
   open: boolean;
   product: Product | null;
+  title: string;
   onClose: () => void;
   onSave: (product: Product) => void;
-  onDelete: (id: Product["id"]) => void;
+  onDelete?: (id: Product["id"]) => void;
   onProductChange: (product: Product) => void;
 };
 
 function ProductEditDialog({
   open,
   product,
+  title,
   onClose,
   onSave,
   onDelete,
@@ -85,7 +87,7 @@ function ProductEditDialog({
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
       <Box component="form" onSubmit={handleSubmit}>
-        <DialogTitle>Edit Product</DialogTitle>
+        <DialogTitle>{title}</DialogTitle>
         <DialogContent>
           <Stack spacing={2} sx={{ mt: 1 }}>
             <TextField
@@ -116,13 +118,15 @@ function ProductEditDialog({
           </Stack>
         </DialogContent>
         <DialogActions>
-          <Button
-            color="error"
-            sx={{ mr: "auto", color: red[400] }}
-            onClick={() => product && onDelete(product.id)}
-          >
-            Delete
-          </Button>
+          {onDelete && (
+            <Button
+              color="error"
+              sx={{ mr: "auto", color: red[400] }}
+              onClick={() => product && onDelete(product.id)}
+            >
+              Delete
+            </Button>
+          )}
           <Button onClick={onClose}>Cancel</Button>
           <Button type="submit" variant="contained">
             Save

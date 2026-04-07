@@ -4,7 +4,6 @@ import Box from "@mui/material/Box";
 import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 
-import ProductsActions from "./components/ProductsActions";
 import ProductsTable from "./components/ProductsTable";
 import ProductsTableLayout from "./components/ProductsTableLayout";
 
@@ -22,10 +21,7 @@ function App() {
       <CssBaseline />
       <Context.Provider value={{ products, addProduct, editProduct, removeProduct }}>
         <ProductsTableLayout>
-          <ProductsActions />
-          <Box sx={{ mt: 4 }}>
             <ProductsTable />
-          </Box>
         </ProductsTableLayout>
       </Context.Provider>
     </ThemeProvider>
