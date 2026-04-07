@@ -38,6 +38,11 @@ function ProductsTableWithData({
     handleCloseEditDialog();
   };
 
+  const handleDeleteFromDialog = (id: Product["id"]) => {
+    onDelete(id);
+    handleCloseEditDialog();
+  };
+
   const handleEditingProductChange = (product: Product) => {
     setEditingProduct(product);
   };
@@ -50,7 +55,6 @@ function ProductsTableWithData({
           <ProductsTableBody
             products={products}
             onEdit={handleOpenEditDialog}
-            onDelete={onDelete}
           />
         </Table>
       </TableContainer>
@@ -60,6 +64,7 @@ function ProductsTableWithData({
         product={editingProduct}
         onClose={handleCloseEditDialog}
         onSave={handleSaveEditDialog}
+        onDelete={handleDeleteFromDialog}
         onProductChange={handleEditingProductChange}
       />
     </>

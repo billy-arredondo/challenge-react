@@ -1,5 +1,6 @@
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
+import { red } from "@mui/material/colors";
 import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
@@ -14,6 +15,7 @@ type ProductEditDialogProps = {
   product: Product | null;
   onClose: () => void;
   onSave: (product: Product) => void;
+  onDelete: (id: Product["id"]) => void;
   onProductChange: (product: Product) => void;
 };
 
@@ -22,6 +24,7 @@ function ProductEditDialog({
   product,
   onClose,
   onSave,
+  onDelete,
   onProductChange,
 }: ProductEditDialogProps) {
   const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
@@ -113,6 +116,13 @@ function ProductEditDialog({
           </Stack>
         </DialogContent>
         <DialogActions>
+          <Button
+            color="error"
+            sx={{ mr: "auto", color: red[400] }}
+            onClick={() => product && onDelete(product.id)}
+          >
+            Delete
+          </Button>
           <Button onClick={onClose}>Cancel</Button>
           <Button type="submit" variant="contained">
             Save

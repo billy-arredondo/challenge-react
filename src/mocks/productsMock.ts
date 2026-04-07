@@ -3,7 +3,7 @@ import type { Product } from "../interfaces";
 const productsMock: Product[] = [
   {
     id: 1,
-    description: "Starter XRP Basket",
+    description: "Starter Basket",
     XRP: {
       price: 0.62,
       quantity: 150,
@@ -11,7 +11,7 @@ const productsMock: Product[] = [
   },
   {
     id: 2,
-    description: "Growth XRP Basket",
+    description: "Growth Basket",
     XRP: {
       price: 0.67,
       quantity: 320,
@@ -19,7 +19,7 @@ const productsMock: Product[] = [
   },
   {
     id: 3,
-    description: "Conservative XRP Basket",
+    description: "Conservative Basket",
     XRP: {
       price: 0.59,
       quantity: 80,
@@ -27,7 +27,7 @@ const productsMock: Product[] = [
   },
   {
     id: 4,
-    description: "Balanced XRP Basket",
+    description: "Balanced Basket",
     XRP: {
       price: 0.64,
       quantity: 210,
@@ -35,7 +35,7 @@ const productsMock: Product[] = [
   },
   {
     id: 5,
-    description: "Momentum XRP Basket",
+    description: "Momentum Basket",
     XRP: {
       price: 0.71,
       quantity: 410,
@@ -43,7 +43,7 @@ const productsMock: Product[] = [
   },
   {
     id: 6,
-    description: "Income XRP Basket",
+    description: "Income Basket",
     XRP: {
       price: 0.6,
       quantity: 130,
@@ -51,7 +51,7 @@ const productsMock: Product[] = [
   },
   {
     id: 7,
-    description: "Index XRP Basket",
+    description: "Index Basket",
     XRP: {
       price: 0.66,
       quantity: 275,
@@ -59,7 +59,7 @@ const productsMock: Product[] = [
   },
   {
     id: 8,
-    description: "Long Term XRP Basket",
+    description: "Long Term Basket",
     XRP: {
       price: 0.58,
       quantity: 520,
@@ -67,7 +67,7 @@ const productsMock: Product[] = [
   },
   {
     id: 9,
-    description: "Short Term XRP Basket",
+    description: "Short Term Basket",
     XRP: {
       price: 0.73,
       quantity: 95,
@@ -75,7 +75,7 @@ const productsMock: Product[] = [
   },
   {
     id: 10,
-    description: "Retail XRP Basket",
+    description: "Retail Basket",
     XRP: {
       price: 0.61,
       quantity: 180,
@@ -83,7 +83,7 @@ const productsMock: Product[] = [
   },
   {
     id: 11,
-    description: "Institutional XRP Basket",
+    description: "Institutional Basket",
     XRP: {
       price: 0.76,
       quantity: 640,
@@ -91,7 +91,7 @@ const productsMock: Product[] = [
   },
   {
     id: 12,
-    description: "Emerging XRP Basket",
+    description: "Emerging Basket",
     XRP: {
       price: 0.63,
       quantity: 225,
@@ -99,7 +99,7 @@ const productsMock: Product[] = [
   },
   {
     id: 13,
-    description: "Premium XRP Basket",
+    description: "Premium Basket",
     XRP: {
       price: 0.81,
       quantity: 150,
@@ -107,7 +107,7 @@ const productsMock: Product[] = [
   },
   {
     id: 14,
-    description: "Defensive XRP Basket",
+    description: "Defensive Basket",
     XRP: {
       price: 0.57,
       quantity: 340,
@@ -115,7 +115,7 @@ const productsMock: Product[] = [
   },
   {
     id: 15,
-    description: "Dynamic XRP Basket",
+    description: "Dynamic Basket",
     XRP: {
       price: 0.69,
       quantity: 290,
@@ -123,7 +123,7 @@ const productsMock: Product[] = [
   },
   {
     id: 16,
-    description: "Alpha XRP Basket",
+    description: "Alpha Basket",
     XRP: {
       price: 0.74,
       quantity: 360,
@@ -131,7 +131,7 @@ const productsMock: Product[] = [
   },
   {
     id: 17,
-    description: "Beta XRP Basket",
+    description: "Beta Basket",
     XRP: {
       price: 0.56,
       quantity: 205,
@@ -139,7 +139,7 @@ const productsMock: Product[] = [
   },
   {
     id: 18,
-    description: "Core XRP Basket",
+    description: "Core Basket",
     XRP: {
       price: 0.65,
       quantity: 315,
@@ -147,7 +147,7 @@ const productsMock: Product[] = [
   },
   {
     id: 19,
-    description: "Satellite XRP Basket",
+    description: "Satellite Basket",
     XRP: {
       price: 0.72,
       quantity: 140,
@@ -155,7 +155,7 @@ const productsMock: Product[] = [
   },
   {
     id: 20,
-    description: "High Volume XRP Basket",
+    description: "High Volume Basket",
     XRP: {
       price: 0.79,
       quantity: 710,

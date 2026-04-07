@@ -8,9 +8,8 @@ function ProductsTableHeader() {
       <TableRow>
         <TableCell>ID</TableCell>
         <TableCell>Description</TableCell>
-        <TableCell align="right">Price</TableCell>
-        <TableCell align="right">Quantity</TableCell>
-        <TableCell align="center">Actions</TableCell>
+        <TableCell align="right">Price (€)</TableCell>
+        <TableCell align="right">Quantity (unit)</TableCell>
       </TableRow>
     </TableHead>
   );
