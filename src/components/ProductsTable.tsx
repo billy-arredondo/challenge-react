@@ -2,7 +2,6 @@ import { useContext } from "react";
 import type { Product } from "../interfaces";
 import Context from "../Context/AppContext";
 import ProductsTableEmpty from "./ProductsTableEmpty";
-import ProductsTableLayout from "./ProductsTableLayout";
 import ProductsTableWithData from "./ProductsTableWithData";
 
 function ProductsTable() {
@@ -27,20 +26,16 @@ function ProductsTable() {
 
   if (products.length === 0) {
     return (
-      <ProductsTableLayout>
-        <ProductsTableEmpty />
-      </ProductsTableLayout>
+      <ProductsTableEmpty />
     );
   }
 
   return (
-    <ProductsTableLayout>
-      <ProductsTableWithData
-        products={products}
-        onEdit={handleEditProduct}
-        onDelete={handleDeleteProduct}
-      />
-    </ProductsTableLayout>
+    <ProductsTableWithData
+      products={products}
+      onEdit={handleEditProduct}
+      onDelete={handleDeleteProduct}
+    />
   );
 }
 
